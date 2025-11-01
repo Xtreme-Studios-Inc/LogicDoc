@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.associations": {
+      "**/.codeframe": "jsonc",
+      "**/codeframe": "cpp"
+    },
+    "json.schemas": [
+      {
+        "fileMatch": ["**/.codeframe", "**/.codeframe.json"],
+        "url": "https://codeframe.run/schema/v0.1/codeframe.schema.json"
+      }
+    ]
+  }
+}

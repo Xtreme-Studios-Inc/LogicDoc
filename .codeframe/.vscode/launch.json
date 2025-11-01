@@ -1,0 +1,23 @@
+{
+  "configurations": [
+    {
+      "name": "Debug logic-doc",
+      "type": "lldb",
+      "request": "launch",
+      "preLaunchTask": "Debug-Build",
+      "program": "${workspaceFolder}/build/debug/logic-doc.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "console": "externalTerminal",
+      "cwd": "d:/Dev/codeframe-docs/Examples/LogicDoc/.codeframe/src",
+      "program": "d:/Dev/codeframe-docs/Examples/LogicDoc/.codeframe/src/build/Debug/outDebug"
+    }
+  ]
+}

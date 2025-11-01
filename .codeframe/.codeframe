@@ -1,0 +1,54 @@
+{
+    "projectName": "logic-doc",
+    "appEntry": "src/main.cpp",
+    "buildDir": "build",
+    "libsDir": "libs",
+    "scripts": {
+        "start": "./build/debug/logic-doc.exe",
+        "build": "codeframe build",
+        "build:release": "codeframe build -m=release",
+        "debug:start": "./build/debug/logic-doc.exe",
+        "clean:all": "clean m=all"
+    },
+    "dependencies": [
+        {
+            "name": "codeframe",
+            "libPath": "codeframe",
+            "type": "library",
+            "linkType": "source",
+            "custom": true,
+            "outputType": "static"
+        },
+        {
+            "name": "webview",
+            "libPath": "external/webview",
+            "type": "library",
+            "linkType": "static",
+            "libs": [
+                "webview"
+            ]
+        }
+    ],
+    "bundle": {
+        "bundlePath": "build/bundle",
+        "resources": [
+            {
+                "from": "./build/release/logic-doc.exe",
+                "to": "./bin/logic-doc.exe"
+            }
+        ]
+    },
+    "document": {
+        "docsPath": "docs"
+    },
+    "projectPreset": {
+        "type": "cpp",
+        "details": {
+            "cppVersion": "c++23",
+            "cVersion": "c23"
+        }
+    },
+    "systemLibs": [
+        "shlwapi"
+    ]
+}
