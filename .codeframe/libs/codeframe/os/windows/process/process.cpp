@@ -76,9 +76,8 @@ string formatOutputBuffer(const char *data, size_t len, bool flush) {
 
 bool runProcess(const string &cmd, bool detached) {
 
-    SECURITY_ATTRIBUTES securityAttributes{ .nLength = sizeof(SECURITY_ATTRIBUTES),
-                                            .lpSecurityDescriptor = nullptr,
-                                            .bInheritHandle = TRUE };
+    SECURITY_ATTRIBUTES securityAttributes{
+        .nLength = sizeof(SECURITY_ATTRIBUTES), .lpSecurityDescriptor = nullptr, .bInheritHandle = TRUE};
 
     HANDLE readHandle, writeHandle;
     if (!CreatePipe(&readHandle, &writeHandle, &securityAttributes, 0)) {
@@ -87,10 +86,10 @@ bool runProcess(const string &cmd, bool detached) {
     }
     SetHandleInformation(readHandle, HANDLE_FLAG_INHERIT, 0);
 
-    STARTUPINFOW startupInfo{ .cb = sizeof(STARTUPINFOW),
-                              .dwFlags = STARTF_USESHOWWINDOW | STARTF_USESTDHANDLES,
-                              .hStdOutput = writeHandle,
-                              .hStdError = writeHandle };
+    STARTUPINFOW startupInfo{.cb = sizeof(STARTUPINFOW),
+                             .dwFlags = STARTF_USESHOWWINDOW | STARTF_USESTDHANDLES,
+                             .hStdOutput = writeHandle,
+                             .hStdError = writeHandle};
 
     PROCESS_INFORMATION processInfo;
 

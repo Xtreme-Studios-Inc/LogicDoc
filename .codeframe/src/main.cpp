@@ -20,13 +20,13 @@ int main() {
         window.set_size(1280, 720, WEBVIEW_HINT_NONE);
 
         // Use a proper file:// URL so relative assets load
-        std::string url = "http://localhost:2727/";
+        string url = "http://localhost:" + toString(CF_PORT) + "/";
 
-        window.navigate(url); // or window.set_url(url) if your wrapper uses that name
+        window.navigate(url);
 
-        window.bind("log", [&](const std::string &args_str) -> std::string {
+        window.bind("log", [&](const string &args_str) -> std::string {
             cf::json args = cf::json::parse(args_str);
-            std::cout << "Ping from UI: " << args[0].get<std::string>() << std::endl;
+            std::cout << "Ping from UI: " << args[0].get<string>() << std::endl;
 
             cf::json result = {
                 {"code", 200}

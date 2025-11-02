@@ -31,7 +31,7 @@ bool runProcess(const char *cmd) {
 
 fs::path getExecutablePath() {
     // Linux (and many BSDs with procfs)
-    std::vector<char> buf(4096);
+    vector<char> buf(4096);
     ssize_t n = readlink("/proc/self/exe", buf.data(), buf.size() - 1);
     if (n < 0)
         throw std::runtime_error("readlink(/proc/self/exe) failed");

@@ -33,7 +33,7 @@ fs::path getExecutablePath() {
     // _NSGetExecutablePath may return a path with symlinks; resolve with realpath
     uint32_t size = 0;
     _NSGetExecutablePath(nullptr, &size);
-    std::string tmp(size, '\0');
+    string tmp(size, '\0');
     if (_NSGetExecutablePath(tmp.data(), &size) != 0)
         throw std::runtime_error("_NSGetExecutablePath failed");
     char resolved[PATH_MAX];
